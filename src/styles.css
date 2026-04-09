@@ -1,0 +1,110 @@
+* {
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================
+   PRIMER LAYOUT
+   ========================= */
+
+.header1 {
+    background-color: #cccccc;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-weight: bold;
+    border-bottom: 2px solid #333;
+}
+
+.contenedor-principal1 {
+    display: grid;
+    height: 100vh;
+}
+
+/* bloques */
+.bloque {
+    border: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+/* móvil */
+@media (max-width: 767px) {
+    .contenedor-principal1 {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: 2fr 1fr 1fr;
+    }
+
+    .a { display: none; }
+    .b { grid-column: span 2; }
+    .e { grid-column: span 2; }
+}
+
+/* pc */
+@media (min-width: 768px) {
+    .contenedor-principal1 {
+        grid-template-columns: 1fr 2fr 1.5fr;
+        grid-template-rows: 2fr 1fr;
+    }
+
+    .a { grid-column: 1; grid-row: 1; }
+    .b { grid-column: 2 / 4; }
+}
+
+/* =========================
+   SEGUNDO LAYOUT
+   ========================= */
+
+.contenedor-principal2 {
+    display: grid;
+    height: 100vh;
+}
+
+/* colores */
+.header  { background: #0070c0; grid-area: header; color: white; }
+.footer  { background: #0070c0; grid-area: footer; color: white; }
+.nav     { background: #00b0f0; grid-area: nav; color: white; }
+.aside   { background: #00b0f0; grid-area: aside; color: white; }
+.article { background: #bdc3c7; grid-area: article; }
+
+/* estilos comunes */
+header, nav, article, aside, footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* móvil */
+@media (max-width: 767px) {
+    .contenedor-principal2 {
+        grid-template-areas: 
+            "header"
+            "article"
+            "nav"
+            "aside"
+            "footer";
+
+        grid-template-rows: 70px 1fr 60px 60px 60px;
+    }
+}
+
+/* pc */
+@media (min-width: 768px) {
+    .contenedor-principal2 {
+        grid-template-areas: 
+            "header header header"
+            "nav article aside"
+            "footer footer footer";
+
+        grid-template-columns: 150px 1fr 150px;
+        grid-template-rows: 80px 1fr 80px;
+    }
+}
